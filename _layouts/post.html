@@ -5,6 +5,7 @@ layout: default
 <article id="post__content">
   <h1 id="post__title" data-identifier="{{ page.date | date: "%Y%m%d" }}">{{ page.title }}</h1>
   <div id="post__date"><time datetime="{{ page.date | date: "%Y-%m-%d" }}">{{ page.date | date: "%Y-%m-%d" }}</time></div>
+  {{ content }}
   <div id="declare" class="declare">
     <hr />
     本博客所有文章采用的授权方式为
@@ -17,7 +18,6 @@ layout: default
     内容系本人学习、研究和总结，如有雷同，实属荣幸！
     <hr />
   </div>
-  {{ content }}
 </article>
 <!-- end #post__content -->
 
