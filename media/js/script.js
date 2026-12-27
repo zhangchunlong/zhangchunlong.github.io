@@ -20,7 +20,7 @@
 
     function isNarrow() {
       var width = window.innerWidth || document.documentElement.clientWidth || $(window).width();
-      return width <= 1280;
+      return width <= 900;
     }
 
     function setSidebarHidden(hidden) {
