@@ -1,0 +1,34 @@
+<aside id="sidebar">
+  <nav id="tags">
+    <a href="/" id="avatar" style="background-image:url({{ site.avatar }})" title="{{ site.title }}"></a>
+
+    <ul id="tags__ul">
+      <li id="pl__all" class="tags__li tags-btn active" data-cat="all">所有文章</li>
+      {% for category in site.categories %}
+        <li class="tags__li tags-btn" data-cat="{{ category[0] }}">{{ category[0] }}</li>
+      {% endfor %}
+    </ul>
+
+    <div id="tags__bottom">
+      <a href="{{ site.author.github }}" id="icon-github" class="tags-btn ss-github" target="_blank" rel="noopener" title="GitHub"></a>
+      <a href="{{ site.subscribe_rss }}" id="icon-feed" class="tags-btn ss-rss" target="_blank" title="RSS"></a>
+      <a href="mailto:{{ site.author.email }}" id="icon-email" class="tags-btn ss-mail" title="Email"></a>
+    </div>
+  </nav> <!-- end #tags -->
+
+  <div id="posts-list">
+    <form action="/" id="search-form">
+      <a href="/" id="mobile-avatar" style="background-image:url({{ site.avatar }})" title="{{ site.title }}"></a>
+      <input id="search-input" type="search" placeholder="站内搜索..." autocomplete="off" />
+    </form>
+
+    <nav id="pl__container">
+      {% for post in site.posts %}
+        <a class="pl__all" data-cat="{{ post.categories | join: ' ' }}" href="{{ post.url }}" title="{{ post.title | escape }} · {{ post.date | date: "%Y-%m-%d" }}">
+          <span class="pl__circle"></span><span class="pl__title">{{ post.title }}</span>
+        </a>
+      {% endfor %}
+      <p id="search-empty" style="display:none;">没有找到匹配的文章</p>
+    </nav>
+  </div> <!-- end #posts-list -->
+</aside> <!-- end #sidebar -->

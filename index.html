@@ -3,51 +3,19 @@ title: 技术改变生活 - Tralon‘s Blog
 layout: page
 ---
 
-<ul class="listing">
-{% for post in paginator.posts %}
-  {% capture y %}{{post.date | date:"%Y"}}{% endcapture %}
-  {% if year != y %}
-    {% assign year = y %}
-    <li class="listing-seperator">{{ y }}</li>
-  {% endif %}
-  <li class="listing-item">
-    <time datetime="{{ post.date | date:"%Y-%m-%d" }}">{{ post.date | date:"%Y-%m-%d" }}</time>
-    <a href="{{ post.url }}" title="{{ post.title }}">{{ post.title }}</a>
+<hr />
+
+<p>张春龙，2014年毕业于西安电子科技大学计算机学院<br />
+毕业至今就职于华为技术有限公司西安研究所，当前隶属于CloudBU IaaS服务产品部</p>
+
+<p>联系方式：</p>
+<ul>
+  <li>Email: <a href="mailto:ztralon@hotmail.com">ztralon@hotmail.com</a></li>
+  <li>Weibo: <a href="http://weibo.com/u/1718500982" target="_blank" rel="noopener">tralon</a></li>
+  <li>Github: <a href="https://github.com/zhangchunlong" target="_blank" rel="noopener">https://github.com/zhangchunlong</a></li>
+  <li>微信公众号：<br />
+    <img src="/media/pic/me/my_webchat.jpg" alt="微信公众号" />
   </li>
-{% endfor %}
 </ul>
 
-<div id="post-pagination" class="paginator">
-
-  {% if paginator.previous_page %}
-    {% if paginator.previous_page == 1 %}
-    <a href="/"><前页</a>
-    {% else %}
-    <a href="/page{{paginator.previous_page}}"><前页</a>
-    {% endif %}
-  {% else %}
-    <span class="previous disabled"><前页</span>
-  {% endif %}
-
-      {% if paginator.page == 1 %}
-      <span class="current-page">1</span>
-      {% else %}
-      <a href="/">1</a>
-      {% endif %}
-
-    {% for count in (2..paginator.total_pages) %}
-      {% if count == paginator.page %}
-      <span class="current-page">{{count}}</span>
-      {% else %}
-      <a href="/page{{count}}">{{count}}</a>
-      {% endif %}
-    {% endfor %}
-
-  {% if paginator.next_page %}
-    <a class="next" href="/page{{paginator.next_page}}">后页></a>
-  {% else %}
-    <span class="next disabled" >后页></span>
-  {% endif %}
-  (共{{ paginator.total_posts }}篇)
-</div>
-
+<p><a href="/about/">查看关于我 →</a></p>

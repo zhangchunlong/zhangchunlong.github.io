@@ -1,5 +1,4 @@
-# robots.txt generated at http://tool.chinaz.com/robots/
+# robots.txt
 User-agent: *
-Disallow:
 Disallow: /bin/
-Sitemap: http://zhangchunlong.github.io/sitemap.xml
+Sitemap: https://zhangchunlong.github.io/sitemap.xml

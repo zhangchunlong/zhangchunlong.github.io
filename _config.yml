@@ -1,6 +1,40 @@
-markdown: rdiscount
+# Site settings
+title: 技术改变生活 - Tralon‘s Blog
+email: ztralon@hotmail.com
+description: 张春龙（tralon）的个人博客
+url: "https://zhangchunlong.github.io"
+baseurl: ""
+
+# Build settings
+markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+  syntax_highlighter: rouge
 permalink: /:year/:month/:title/
-url: http://zhangchunlong.github.io
-author: tralon
-pygments: true
-paginate: 24
+
+favicon: /favicon.ico
+
+# Blog author
+author:
+  name: tralon
+  full_name: 张春龙
+  email: ztralon@hotmail.com
+  link: https://zhangchunlong.github.io/
+  weibo: http://weibo.com/u/1718500982
+  weibo_username: tralon
+  github: https://github.com/zhangchunlong
+  github_username: zhangchunlong
+
+# Asset paths
+avatar: /media/pic/me/avatar.svg
+css: /media/css/
+js: /media/js/
+image: /media/pic/
+
+# Disqus comments
+disqus:
+  shortname: zhangchunlong
+
+# RSS feed
+subscribe_rss: /feed/

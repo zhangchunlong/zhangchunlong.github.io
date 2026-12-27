@@ -1,59 +1,27 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en-us">
+<html lang="zh-CN">
   <head>
-    <meta http-equiv="content-type" content="text/html; charset=utf-8" />
-    <meta name="author" content="{{ site.author }}" />
-    <title>{{ page.title }} | {{ site.author }}</title>
-	<!--
-	script src="https://google-code-prettify.googlecode.com/svn/loader/run_prettify.js?autoload=true&skin=Desert"></script-->
-    <link href="/feed/" rel="alternate" title="{{ site.author }}" type="application/atom+xml" />
-    <link rel="shortcut icon" href="/favicon.ico"/>
-	<link rel="icon" href="http://zhangchunlong.github.io/favicon.ico"/>
-
-    <link rel="stylesheet" href="/media/css/highlight.css">
-    <link href='/media/webfonts/ss-social.css' rel='stylesheet'>
-    <link href='/media/webfonts/ss-standard.css' rel='stylesheet'>
-    <link href="/media/css/screen.css" rel="stylesheet">
-
-    <!--script type="text/javascript" src="/media/js/jquery-1.7.1.min.js"></script-->
-    <script type="text/javascript" src="http://ajax.aspnetcdn.com/ajax/jQuery/jquery-1.7.2.min.js"></script>
-	
+    {% include header.html %}
   </head>
   <body>
-    <div id="container">
-      <div id="main" role="main">
-        <header>
-        <div class="buttons">
-          <a href="/" class="ss-icon" title="Go to homepage">home</a>
-          <a href="/categories" class="ss-icon" title="Category" >list</a>
-          <a href="/tags" class="ss-icon" title="Tag Cloud" >tags</a>
-          <a href="/guestbook" class="ss-icon" title="Guest Book" >talk</a>
-          <a href="/about" class="ss-icon" title="About" >user</a>
-          <a href="/feed" class="ss-icon" title="Subscribe by RSS" >rss</a>
-        </div>
-        <h1>{{ page.title }}</h1>
-        </header>
-        <hr>
-        <article class="content">
+    <button id="js-fullscreen" type="button" aria-label="切换侧边栏" title="切换侧边栏"><span id="icon-arrow"></span></button>
+    <button id="scroll-top" type="button" aria-label="回到顶部" title="回到顶部"><span id="icon-arrow-up"></span></button>
+
+    {% include nav.html %}
+    <div id="post">
+      <div id="pjax" class="fadeIn">
         {{ content }}
-        </article>
+        <hr class="footer-divider" />
+        {% include copyright.html %}
+      </div> <!-- end #pjax -->
+
+      <div id="post__toc-trigger">
+        <div id="post__toc">
+          <span id="post__toc-title">章节列表</span>
+          <ul id="post__toc-ul"></ul>
+        </div>
       </div>
-
-    <footer>
-        <p><small>Powered by <a href="https://github.com/mojombo/jekyll">Jekyll</a> | Free hosted at <a href="https://github.com/zhangchunlong">Github</a> | Copyright 2014 - {{site.time | date:"%Y"}} by <a href="http://zhangchunlong.github.io/about/">tralon</a>| <span class="label label-info">{{site.time | date:"%Y-%m-%d %H:%M:%S %Z"}}</span></small></p>
-    </footer>
-
-    </div>
-
-<script>
-  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-  ga('create', 'UA-47125213-1', 'zhangchunlong.github.io');
-  ga('send', 'pageview');
-
-</script>
+    </div> <!-- end #post -->
+    {% include scripts.html %}
   </body>
 </html>
