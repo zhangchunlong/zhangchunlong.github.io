@@ -32,7 +32,7 @@ tags:
         ▼
     wechat_listener.py（单文件）
         ├── SQLite 存储（默认保留 2 天，过期自动清理）
-        ├── 桌面通知（Linux notify-send / Windows Toast，WSL2 也可用）
+        ├── 桌面通知（Linux notify-send / Windows Toast）
         └── 本地网页 http://localhost:8010（每 5 秒自动刷新）
 
 桌面微信从此不用启动，内存从几百 MB 降到 15~20 MB 左右。
@@ -45,7 +45,7 @@ tags:
 - **图片支持**：转发过来的 base64 图片可以落库并在网页中直接查看，超过大小限制时只保留文字。
 - **简单鉴权**：支持 `?token=` 或 `Authorization: Bearer`，避免同局域网内随便被 POST。
 - **消息清理**：默认保留 2 天，启动时和之后每小时清理一次，数据库不会无限膨胀。
-- **桌面通知**：`notify_method` 支持 `auto` / `notify-send` / `powershell` / `none`；在 WSL2 里会自动调用 Windows 的 PowerShell 弹原生 Toast，且使用 reminder 提醒样式并带提示音，不容易被忽略。
+- **桌面通知**：`notify_method` 支持 `auto` / `notify-send` / `powershell` / `none`；Windows 下会调用 PowerShell 弹原生 Toast，使用 reminder 提醒样式并带提示音，不容易被忽略。
 - **兼容性**：`POST /msg` 支持 JSON、表单和纯文本，并兼容 `sender/title/contact/from`、`content/text/msg/body` 等多种字段名，`GET /msg` 也支持。
 
 ## 快速开始
